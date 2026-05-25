@@ -43,10 +43,11 @@ COPY --from=docker:29.1.3 /usr/local/bin/docker /usr/local/bin/
 ADD vscode-lldb/crystal-formatters.tgz $ADD_INSTALL_DIR/
 
 RUN apt-get update \
+  && apt-get upgrade -y \
   && apt-get install -y software-properties-common \
   && add-apt-repository ppa:mozillateam/ppa \
   && apt-get update \
-  && apt-get upgrade \
+  && apt-get upgrade -y \
   && apt-get install -y \
   # \  
   # ------------------\
