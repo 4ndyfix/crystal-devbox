@@ -75,7 +75,7 @@ RUN apt-get update \
   ### && & sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
   ### && locale-gen en_US.UTF-8 \
   ### && fc-cache -fsv \
-  && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8 \
+  && localedef -i en_US -c -f UTF-8 -A /usr/share/X11/locale/locale.alias en_US.UTF-8 \
   # \
   # ------------------------\
   # install specific Crystal \
@@ -155,7 +155,7 @@ RUN apt-get update \
   # ----------------\
   # install opencode \
   # ------------------\
-  && curl -fsSL https://opencode.ai/v2/install | bash \
+  && curl -fsSL https://opencode.ai/v1/install | bash \
   && mv /root/.opencode/bin/opencode* /usr/local/bin \
   # \
   # ------------\
