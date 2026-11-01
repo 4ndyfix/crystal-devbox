@@ -121,6 +121,14 @@ RUN apt-get update \
   && gzip -d crystalline.gz \
   && chmod 755 crystalline \
   # \
+  # -----------------------------------------\
+  # install latest language server crystalino \
+  # -------------------------------------------\
+  && wget https://github.com/renich/crystalino/releases/latest/download/crystalino_x86_64-unknown-linux-musl.gz -O crystalino.gz \
+  && gzip -d crystalino.gz \
+  && chmod u+x crystalino \
+  && mv crystalino /usr/local/bin/crystalino \
+  # \
   ### ---------------------------------------\
   ### build Crystal by source for interpreter \
   ### -----------------------------------------\ 
