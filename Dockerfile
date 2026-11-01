@@ -13,7 +13,7 @@ RUN mkdir -p ./bin \
 
 #---------------------------------------------------------------------
 
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 WORKDIR /tmp
 
 ARG CRYSTAL_VERSION=${CRYSTAL_VERSION:-}
@@ -32,7 +32,7 @@ ENV VSCODIUM_EXTENSIONS_LATEST="\
   PKief.material-icon-theme"
 
 ENV VSCODIUM_EXTENSIONS_SPECIFIC="\
-  https://github.com/vadimcn/vscode-lldb/releases/download/v1.10.0/codelldb-x86_64-linux.vsix"
+  https://github.com/vadimcn/vscode-lldb/releases/download/v1.12.3/codelldb-linux-x64.vsix"
 
 ENV CRYSTAL_BOOK_DIR=$ADD_INSTALL_DIR/crystal-book
 
@@ -151,6 +151,12 @@ RUN apt-get update \
   && make install \
   && cd /opt \
   && rm -r ameba \
+  # \
+  # ----------------\
+  # install opencode \
+  # ------------------\
+  && curl -fsSL https://opencode.ai/v2/install | bash \
+  && mv /root/.opencode/bin/opencode* /usr/local/bin \
   # \
   # ------------\
   # last actions \
