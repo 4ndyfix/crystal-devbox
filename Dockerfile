@@ -160,11 +160,11 @@ RUN apt-get update \
   && cd /opt \
   && rm -r ameba \
   # \
-  # ----------------\
-  # install opencode \
-  # ------------------\
-  && curl -fsSL https://opencode.ai/v1/install | bash \
-  && mv /root/.opencode/bin/opencode* /usr/local/bin \
+  ### ----------------\
+  ### install opencode \
+  ### ------------------\
+  ###&& curl -fsSL https://opencode.ai/v1/install | bash \
+  ###&& mv /root/.opencode/bin/opencode* /usr/local/bin \
   # \
   # ------------\
   # last actions \
